@@ -190,15 +190,16 @@ extra:
   release_nnal_version: "9.2.1"
   release_triton_ascend_version: "3.6.0.post2"
   release_fla_npu_version: "26.9.1"
-  release_tilelang_version: "0.1.15"
-  release_tvm_ffi_version: "0.1.12"
   # ================== Current main development stack ==========================
-  # The compatibility policy and CPU-only build instructions use these values.
+  # The compatibility policy, CPU-only build, and main-branch optional runtime
+  # instructions use these values.
   # docs/hooks/macros_main.py reads framework versions from requirements.txt.
   # Update this group when the verified main build image changes.
   cann_image_tag: 9.2.1-910b-ubuntu22.04-py3.12
   main_python_version: ">= 3.10, < 3.13"
   main_cann_version: "9.2.1"
+  main_tilelang_version: "0.1.15"
+  main_tvm_ffi_version: "0.1.12"
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/vllm-project/vllm-ascend
