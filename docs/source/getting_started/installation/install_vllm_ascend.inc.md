@@ -189,6 +189,23 @@ After completing any of the three installation methods, install the kernel packa
 
         These packages require glibc 2.34 or later and a libstdc++ runtime providing `GLIBCXX_3.4.29`.
 
+    ??? note "TileLang (950PR&950DT Products, optional)"
+
+        TileLang is supported only on 950PR&950DT Products and is preinstalled in 950PR&950DT Products images. For manual pip, uv, or source installations on 950PR&950DT Products, install the pinned PyPI wheels while keeping your installed `torch` and `numpy` versions unchanged:
+
+        ```bash
+        tilelang_packages=("tilelang=={{ release_tilelang_version }}" "apache-tvm-ffi=={{ release_tvm_ffi_version }}")
+
+        python3 -m pip install --force-reinstall --no-deps --only-binary=:all: \
+            --index-url https://pypi.org/simple "${tilelang_packages[@]}"
+
+        python3 -m pip install "${tilelang_packages[@]}" \
+            "torch==$(python3 -c 'from importlib.metadata import version; print(version("torch"))')" \
+            "numpy==$(python3 -c 'from importlib.metadata import version; print(version("numpy"))')"
+        ```
+
+        TileLang bundles TVM; do not install a separate `apache-tvm` package. Keep the CANN environment, BiSheng compiler, and CCE-capable linker available for worker-side JIT compilation.
+
     ??? note "Can community Triton and Triton Ascend coexist?"
 
         For Triton Ascend 3.2.0 and earlier, uninstall community Triton before installing Triton Ascend.

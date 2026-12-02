@@ -190,6 +190,8 @@ extra:
   release_nnal_version: "9.2.1"
   release_triton_ascend_version: "3.6.0.post2"
   release_fla_npu_version: "26.9.1"
+  release_tilelang_version: "0.1.15"
+  release_tvm_ffi_version: "0.1.12"
   # ================== Current main development stack ==========================
   # The compatibility policy and CPU-only build instructions use these values.
   # docs/hooks/macros_main.py reads framework versions from requirements.txt.
@@ -354,6 +356,7 @@ nav:
     - Design Documents:
         - developer_guide/Design_Documents/index.md
         - developer_guide/Design_Documents/triton_jit_warmup.md
+        - developer_guide/Design_Documents/tilelang_jit_warmup.md
         - developer_guide/Design_Documents/persistent_csrc_build_cache.md
         - developer_guide/Design_Documents/patch.md
         - developer_guide/Design_Documents/cpu_binding.md
