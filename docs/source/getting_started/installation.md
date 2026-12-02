@@ -204,25 +204,6 @@ For CPU unit tests, prepare a separate environment using [Testing > Set up a tes
 
 Exit the disposable container when finished; `--rm` removes it and the files created inside it.
 
-### TileLang runtime on the main branch (950PR&950DT Products) {: #installation-tilelang-main }
-
-Use this optional runtime setup on the **main branch** for **950PR&950DT Products** only. TileLang is not used on Atlas A2, Atlas A3, Atlas 300I Duo, or Atlas 200I Pro, and it is not preinstalled in `{{ vllm_ascend_version }}` release images.
-
-Images built from the `main` branch using `Dockerfile.a5` or `Dockerfile.a5.openEuler` preinstall `tilelang=={{ main_tilelang_version }}` and `apache-tvm-ffi=={{ main_tvm_ffi_version }}`. For a manual **main-branch** installation on 950PR&950DT Products, install the pinned PyPI wheels in the same Python environment while keeping your installed `torch` and `numpy` versions unchanged:
-
-```bash
-tilelang_packages=("tilelang=={{ main_tilelang_version }}" "apache-tvm-ffi=={{ main_tvm_ffi_version }}")
-
-python3 -m pip install --force-reinstall --no-deps --only-binary=:all: \
-    --index-url https://pypi.org/simple "${tilelang_packages[@]}"
-
-python3 -m pip install "${tilelang_packages[@]}" \
-    "torch==$(python3 -c 'from importlib.metadata import version; print(version("torch"))')" \
-    "numpy==$(python3 -c 'from importlib.metadata import version; print(version("numpy"))')"
-```
-
-TileLang bundles TVM; do not install a separate `apache-tvm` package. Keep the CANN environment, BiSheng compiler, and CCE-capable linker available for worker-side JIT compilation. For operator development and warmup integration, see [Contributing TileLang operators](../developer_guide/contribution/contributing_tilelang_operators.md).
-
 ### Multi-node deployment {: #installation-multi-node }
 
 Check the physical links, the status of each node, and inter-node connectivity in order.
